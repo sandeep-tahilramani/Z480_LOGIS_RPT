@@ -1,0 +1,191 @@
+{
+    "_version": "1.8.0",
+    "sap.app": {
+        "id": "com.chobani.Z480_STO_PO_RPT",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "ui5template.basicSAPUI5ApplicationProject",
+            "version": "1.38.11",
+            "toolsId": "56144f67-c397-4e60-a2d8-cd8aaa7f1c62"
+        },
+        "dataSources": {
+            "ZMM_OD480_LOGISTICS_REPORT_SRV": {
+                "uri": "/sap/opu/odata/sap/ZMM_OD480_LOGISTICS_REPORT_SRV/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/metadata.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        },
+        "supportedThemes": [
+            "sap_hcb",
+            "sap_belize"
+        ]
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "com.chobani.Z480_STO_PO_RPT.view.Head",
+            "type": "XML",
+            "id": "V_Head"
+        },
+        "dependencies": {
+            "minUI5Version": "1.30.0",
+            "libs": {
+                "sap.ui.layout": {},
+                "sap.ui.core": {},
+                "sap.m": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.chobani.Z480_STO_PO_RPT.i18n.i18n"
+                }
+            },
+            "": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "OneWay",
+                    "defaultCountMode": "Request"
+                },
+                "dataSource": "ZMM_OD480_LOGISTICS_REPORT_SRV",
+                "preload": true
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.chobani.Z480_STO_PO_RPT.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false,
+                "bypassed": {
+                    "target": []
+                }
+            },
+            "routes": [
+                {
+                    "name": "TargetHead",
+                    "pattern": "",
+                    "titleTarget": "TargetHead",
+                    "target": [
+                        "TargetHead"
+                    ]
+                },
+                {
+                    "name": "TargetSTOHeader",
+                    "pattern": "STOHeader",
+                    "greedy": false,
+                    "target": [
+                        "TargetSTOHeader"
+                    ]
+                },
+                {
+                    "name": "TargetSTODetail",
+                    "pattern": "STODetail",
+                    "titleTarget": "",
+                    "greedy": false,
+                    "target": [
+                        "TargetSTODetail"
+                    ]
+                },
+                {
+                    "name": "TargetPOHeader",
+                    "pattern": "POHeader",
+                    "titleTarget": "",
+                    "greedy": false,
+                    "target": [
+                        "TargetPOHeader"
+                    ]
+                },
+                {
+                    "name": "TargetPODetail",
+                    "pattern": "PODetail",
+                    "titleTarget": "",
+                    "greedy": false,
+                    "target": [
+                        "TargetPODetail"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetHead": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "viewName": "Head",
+                    "viewLevel": 1,
+                    "controlId": "V_Head"
+                },
+                "TargetSTOHeader": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "viewName": "STOHeader",
+                    "viewLevel": 1,
+                    "controlId": "V_Head"
+                },
+                "TargetSTODetail": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "viewName": "STODetail",
+                    "viewLevel": 1,
+                    "controlId": "V_Head"
+                },
+                "TargetPOHeader": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "viewName": "POHeader",
+                    "viewLevel": 1,
+                    "controlId": "V_Head"
+                },
+                "TargetPODetail": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "viewName": "PODetail",
+                    "viewLevel": 1,
+                    "controlId": "V_Head"
+                }
+            }
+        }
+    },
+    "sap.platform.abap": {
+        "uri": "/sap/bc/ui5_ui5/sap/z480_logis_rpt/webapp",
+        "_version": "1.1.0"
+    }
+}

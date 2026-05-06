@@ -1,0 +1,28 @@
+<mvc:View controllerName="com.chobani.Z480_STO_PO_RPT.controller.Head" xmlns:mvc="sap.ui.core.mvc" xmlns:html="http://www.w3.org/1999/xhtml"
+	displayBlock="true" xmlns="sap.m"   xmlns:smartTable="sap.ui.comp.smarttable" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar" 
+	xmlns:sv="sap.ui.comp.smartvariants"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f">
+	<Shell id="shell">
+		<App id="V_Head">
+			<pages>
+				<Page id="page" title="">
+					<content>
+						<Panel text="Select Type of Report">
+							<FlexBox height="100px" alignItems="Center" justifyContent="Center" press="onRadioSelected">
+								<RadioButtonGroup id="rbg" columns="8" valueState="Success" >
+									<RadioButton id="rb1" text="{i18n>poDetailsTxt}" class="sapUiLargeMarginBegin sapUiSmallMarginEnd"/>
+									<RadioButton id="rb2" text="{i18n>stoDetailsTxt}"/>
+								<!--	<RadioButton id="rb3" text="{i18n>poHdrText}"/>
+									<RadioButton id="rb4" text="{i18n>poDtText}"/> -->
+								</RadioButtonGroup>
+							</FlexBox>
+							<FlexBox height="10px" alignItems="Center" justifyContent="Center">
+								<Button text="Execute Report" type="Accept" press="onRadioSelected"/>
+							</FlexBox>
+						</Panel>
+					</content>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

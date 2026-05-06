@@ -1,0 +1,57 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.chobani.Z480_STO_PO_RPT.controller.STODetail" displayBlock="true"
+	xmlns:smartTable="sap.ui.comp.smarttable" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar" xmlns:sv="sap.ui.comp.smartvariants"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f">
+	<App id="Report2">
+		<pages>
+			<Page id="page2" title="STO Details" showNavButton="true" navButtonPress="onNavBack">
+				<f:DynamicPage id="synamicPage" title="Report1">
+					<f:title>
+						<f:DynamicPageTitle>
+							<f:heading>
+								<sv:SmartVariantManagement id="VSTO" persistencyKey="ZKey" showShare="true" showExecuteOnSelection="true" entitySet="STO_MergeSet"/>
+							</f:heading>
+						</f:DynamicPageTitle>
+					</f:title>
+					<f:header>
+						<f:DynamicPageHeader>
+							<f:content>
+								<smartFilterBar:SmartFilterBar id="smartFilterBar" smartVariant="VSTO" useToolbar="false" entitySet="STO_MergeSet"
+									persistencyKey="ZFilterBar" enableBasicSearch="false" initialise="onInitSmartFilter" search="onSearch">
+									<smartFilterBar:controlConfiguration>
+										<smartFilterBar:ControlConfiguration key="PlanDlvDt" controlType="date" groupId="_BASIC" filterType="interval" index="0" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+										<smartFilterBar:ControlConfiguration key="STO" groupId="_BASIC" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+										<smartFilterBar:ControlConfiguration key="Delivery" groupId="_BASIC" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+										<smartFilterBar:ControlConfiguration key="RecPlant" groupId="_BASIC" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+										<smartFilterBar:ControlConfiguration key="Material" groupId="_BASIC" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+										 
+									<!--	<smartFilterBar:ControlConfiguration key="withoutInbDelivery" label="" index="6" groupId="_BASIC"
+											visibleInAdvancedArea="true">
+											<smartFilterBar:customControl>
+												<CheckBox text="Incld PO without Inb Delivery" selected="true"/>
+											</smartFilterBar:customControl>
+										
+										</smartFilterBar:ControlConfiguration> -->
+									</smartFilterBar:controlConfiguration>
+									<smartFilterBar:layoutData>
+										<FlexItemData shrinkFactor="0"/>
+									</smartFilterBar:layoutData>
+								</smartFilterBar:SmartFilterBar>
+							</f:content>
+						</f:DynamicPageHeader>
+					</f:header>
+					<f:content>
+						<!--<smartFilterBar:SmartFilterBar id="smartFilterBar" entitySet="zc_cds_wcoco_contract06" persistencyKey="SmartFilter_Explored"/> -->
+						<smartTable:SmartTable id="table" entitySet="STO_MergeSet" smartFilterId="smartFilterBar" useExportToExcel="true"
+							useVariantManagement="true" useTablePersonalisation="true" header="Items" showRowCount="true" beforeRebindTable="onBeforeRebindTable"
+							persistencyKey="zsmartTableKey1" enableAutoBinding="false" class="sapUiResponsiveContentPadding"
+							initiallyVisibleFields="DocDate,STO,Status,Delivery,PlanShpDt,ActShpDt,PlanDlvDt,ActDlvDt,ShpPlant,RecPlant,Material,MatDesc,PlanOrdQty,ActOrdQty,Batch,LoadNum,FullPallet,Chep,HtChep,Whitewood,HtWhitewood,Totes"
+							ignoredFields="DocDate,RowNum" smartVariant="VSTO">
+							<!-- layout data used to make the table growing but the filter bar fixed -->
+							<smartTable:layoutData><FlexItemData growFactor="1" baseSize="0%"/></smartTable:layoutData>
+						</smartTable:SmartTable>
+					</f:content>
+				</f:DynamicPage>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
